@@ -1,0 +1,339 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: var(--space-3xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Background grid ── */
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 80%);
+    pointer-events: none;
+}
+
+/* ── Blobs ── */
+.blobWrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.45;
+}
+
+.blob1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #6d28d9 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+    animation: floatBlob 8s ease-in-out infinite;
+}
+
+.blob2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #a78bfa 0%, transparent 70%);
+    bottom: 0;
+    left: -100px;
+    opacity: 0.3;
+    animation: floatBlob 10s ease-in-out infinite reverse;
+}
+
+.blob3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #312e81 0%, transparent 70%);
+    top: 40%;
+    left: 30%;
+    opacity: 0.25;
+    animation: floatBlob 12s ease-in-out infinite 2s;
+}
+
+@keyframes floatBlob {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(20px, -20px) scale(1.05);
+    }
+
+    66% {
+        transform: translate(-15px, 15px) scale(0.97);
+    }
+}
+
+/* ── Content ── */
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.headline {
+    margin: var(--space-md) 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.word {
+    display: block;
+}
+
+.word:nth-child(2),
+.word:nth-child(3) {
+    background: linear-gradient(135deg, var(--clr-white) 0%, var(--clr-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.sub {
+    max-width: 520px;
+    margin-bottom: var(--space-lg);
+}
+
+.ctas {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+/* ── Visual ── */
+.visualWrap {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50%;
+    max-width: 560px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.visual {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 520px;
+    margin-left: auto;
+}
+
+.visualInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--clr-border);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 78%;
+    height: 78%;
+    animation: rotateSlow 25s linear infinite;
+}
+
+.ring2 {
+    width: 96%;
+    height: 96%;
+    border-color: rgba(167, 139, 250, 0.1);
+    animation-duration: 35s;
+    animation-direction: reverse;
+}
+
+@keyframes rotateSlow {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--clr-accent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 30px var(--clr-accent);
+}
+
+.bar {
+    position: absolute;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--clr-accent-2), var(--clr-accent));
+    opacity: 0.6;
+}
+
+.bar {
+    width: 55%;
+    top: 30%;
+    left: 22%;
+}
+
+.bar2 {
+    width: 35%;
+    top: 44%;
+    left: 32%;
+    opacity: 0.35;
+}
+
+.bar3 {
+    width: 45%;
+    top: 58%;
+    left: 27%;
+    opacity: 0.5;
+}
+
+.orb {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--clr-accent), var(--clr-accent-2));
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 80px rgba(124, 58, 237, 0.45);
+    opacity: 0.85;
+}
+
+/* ── Float Cards ── */
+.floatCard {
+    position: absolute;
+    background: rgba(13, 13, 26, 0.85);
+    border: 1px solid var(--clr-border);
+    backdrop-filter: blur(16px);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-card);
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.card1 {
+    bottom: 22%;
+    left: 4%;
+    animation-delay: 0s;
+}
+
+.card2 {
+    top: 18%;
+    right: 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatCard {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.cardIcon {
+    font-size: 1.4rem;
+    color: var(--clr-accent);
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--clr-text);
+}
+
+.cardSub {
+    font-size: 0.68rem;
+    color: var(--clr-text-muted);
+}
+
+.cardSmall {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+.cardLabel {
+    font-size: 0.68rem;
+    color: var(--clr-text-muted);
+}
+
+/* ── Scroll indicator ── */
+.scrollIndicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 2;
+}
+
+.scrollDot {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--clr-accent), transparent);
+}
+
+.scrollLabel {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clr-text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .visualWrap {
+        display: none;
+    }
+
+    .content {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .ctas {
+        flex-direction: column;
+    }
+}

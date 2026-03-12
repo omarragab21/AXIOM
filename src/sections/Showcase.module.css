@@ -1,0 +1,271 @@
+.showcase {
+    background: var(--clr-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.bgCircle1 {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.08) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    pointer-events: none;
+}
+
+.bgCircle2 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.bgGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+}
+
+.textCol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    z-index: 2;
+}
+
+.title {
+    margin: 0;
+    line-height: 1.1;
+}
+
+.bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.bullet {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--clr-text-muted);
+}
+
+.bulletDot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--clr-accent);
+}
+
+.mockupCol {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Browser mockup ── */
+.mockup {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+    background: var(--clr-surface);
+}
+
+.chrome {
+    background: var(--clr-surface-2);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.chromeButtons {
+    display: flex;
+    gap: 6px;
+}
+
+.chromeButtons span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--clr-border);
+}
+
+.chromeButtons span:nth-child(1) {
+    background: #ff5f57;
+}
+
+.chromeButtons span:nth-child(2) {
+    background: #febc2e;
+}
+
+.chromeButtons span:nth-child(3) {
+    background: #28c840;
+}
+
+.chromeBar {
+    flex: 1;
+    height: 22px;
+    border-radius: var(--radius-sm);
+    background: var(--clr-bg);
+}
+
+.screen {
+    display: flex;
+    gap: 0;
+    min-height: 280px;
+}
+
+.screenSidebar {
+    width: 48px;
+    background: var(--clr-bg);
+    border-right: 1px solid var(--clr-border);
+    padding: 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sidebarItem {
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.active {
+    background: rgba(167, 139, 250, 0.2);
+}
+
+.screenBody {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.screenHeader {
+    height: 18px;
+    width: 55%;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.screenGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.screenCard {
+    height: 56px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--clr-border);
+}
+
+.screenChart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 64px;
+}
+
+.chartBar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, var(--clr-accent-2), var(--clr-accent));
+    opacity: 0.7;
+}
+
+/* ── Floating stat card ── */
+.statCard {
+    position: absolute;
+    bottom: -20px;
+    left: -30px;
+    background: rgba(13, 13, 26, 0.9);
+    border: 1px solid var(--clr-border);
+    backdrop-filter: blur(16px);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+    animation: floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.statNumber {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+.statLabel {
+    font-size: 0.72rem;
+    color: var(--clr-text-muted);
+    margin: 0.25rem 0 0.6rem;
+}
+
+.statSparkline {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 28px;
+}
+
+.sparkBar {
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(74, 222, 128, 0.5);
+}
+
+@media (max-width: 900px) {
+    .inner {
+        flex-direction: column;
+        gap: var(--space-xl);
+    }
+
+    .mockupCol {
+        width: 100%;
+    }
+
+    .statCard {
+        left: auto;
+        right: 0;
+        bottom: -30px;
+    }
+}

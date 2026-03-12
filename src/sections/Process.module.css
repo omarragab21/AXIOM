@@ -1,0 +1,158 @@
+.process {
+    background: var(--clr-surface);
+    position: relative;
+    overflow: hidden;
+}
+
+.header {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto var(--space-2xl);
+}
+
+.title {
+    margin: var(--space-sm) 0 0;
+}
+
+/* ── Timeline ── */
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Vertical line */
+.line {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    bottom: 20px;
+    width: 1px;
+    transform: translateX(-50%);
+    background: var(--clr-border);
+    overflow: hidden;
+}
+
+.lineFill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--clr-accent-2), var(--clr-accent));
+    transform-origin: top;
+}
+
+/* Step row */
+.step {
+    position: relative;
+    display: flex;
+    width: 50%;
+    padding-bottom: 3rem;
+}
+
+.stepLeft {
+    align-self: flex-start;
+    padding-right: 3rem;
+    justify-content: flex-end;
+}
+
+.stepRight {
+    align-self: flex-end;
+    padding-left: 3rem;
+    justify-content: flex-start;
+}
+
+/* Connector dot (centred on line) */
+.dot {
+    position: absolute;
+    top: 1.5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--clr-accent);
+    box-shadow: 0 0 16px var(--clr-accent);
+    border: 2px solid var(--clr-bg);
+}
+
+.stepLeft .dot {
+    right: -6px;
+}
+
+.stepRight .dot {
+    left: -6px;
+}
+
+/* Step card */
+.stepCard {
+    background: var(--clr-surface-2);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    max-width: 360px;
+    transition: border-color var(--duration-mid) var(--ease-smooth);
+}
+
+.stepCard:hover {
+    border-color: rgba(167, 139, 250, 0.25);
+}
+
+.stepNumber {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--clr-accent);
+    background: rgba(167, 139, 250, 0.1);
+    border-radius: var(--radius-full);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.stepTitle {
+    margin-bottom: 0.5rem;
+}
+
+.stepBody {
+    font-size: 0.875rem;
+}
+
+/* Background decoration */
+.bgDeco {
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .line {
+        left: 20px;
+    }
+
+    .step,
+    .stepLeft,
+    .stepRight {
+        width: 100%;
+        align-self: auto;
+        padding-left: 3rem;
+        padding-right: 0;
+        justify-content: flex-start;
+    }
+
+    .stepLeft .dot,
+    .stepRight .dot {
+        left: 14px;
+        right: auto;
+    }
+
+    .stepCard {
+        max-width: 100%;
+    }
+}
